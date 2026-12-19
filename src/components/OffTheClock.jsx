@@ -50,9 +50,8 @@ function OffTheClock() {
             <div className="container">
                 <div className="section-heading">
                     <h2 id="off-the-clock-title" className="section-title">
-                        off the clock
+                        Off the clock
                     </h2>
-                    <p className="section-sub">Motorsport, adventures and the Cape Town coast, mostly.</p>
                 </div>
 
                 <ul className="interest-grid">

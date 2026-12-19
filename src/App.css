@@ -38,9 +38,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(22, 22, 23, 0.82);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -110,11 +108,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .button-primary {
@@ -143,6 +137,8 @@
 .button-large {
   padding: 1rem 2rem;
   font-size: 1.05rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .button-row,
@@ -163,19 +159,19 @@ main > section[id] {
 }
 
 .section-heading {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .section-title {
-  margin: 0 0 0.6rem;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--accent);
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .section-sub {
-  margin: 0;
+  margin: 0.75rem 0 0;
   font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--muted);
 }
@@ -200,7 +196,6 @@ main > section[id] {
 /* Hero */
 
 .hero {
-  position: relative;
   min-height: calc(100vh - var(--header-height));
   min-height: calc(100svh - var(--header-height));
   padding: 3rem 0;
@@ -209,16 +204,7 @@ main > section[id] {
   overflow: hidden;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(40rem 32rem at 22% 48%, rgba(240, 166, 90, 0.14), transparent 70%);
-  pointer-events: none;
-}
-
 .hero-inner {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
@@ -271,7 +257,6 @@ main > section[id] {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 999px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
 }
 
 .hero-photo img {
@@ -279,29 +264,6 @@ main > section[id] {
   height: 100%;
   object-fit: cover;
   object-position: 50% 80%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy,
-  .hero-photo {
-    animation: rise 0.8s ease both;
-  }
-
-  .hero-photo {
-    animation-delay: 0.12s;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* Work */
@@ -337,7 +299,6 @@ main > section[id] {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .project-shot img {
@@ -370,12 +331,6 @@ main > section[id] {
   object-position: top;
 }
 
-.project-label {
-  margin: 0 0 0.4rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 .project-body h3 {
   margin: 0 0 0.75rem;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -387,10 +342,6 @@ main > section[id] {
 .project-body p {
   margin: 0 0 1rem;
   color: var(--muted);
-}
-
-.project-body .project-label {
-  margin: 0 0 0.4rem;
 }
 
 .highlight-list {
@@ -417,13 +368,8 @@ main > section[id] {
   border-top: 1px solid var(--border);
 }
 
-.more-row h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
-}
-
 .more-row p {
+  flex: 1 1 20rem;
   margin: 0;
   color: var(--muted);
 }
@@ -432,7 +378,6 @@ main > section[id] {
 
 .about-copy {
   max-width: 42rem;
-  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
@@ -447,7 +392,7 @@ main > section[id] {
 
 .skills {
   max-width: 42rem;
-  margin: 3rem auto 0;
+  margin: 3rem 0 0;
   display: grid;
   gap: 1rem;
 }
@@ -461,11 +406,9 @@ main > section[id] {
 
 .skill-group h3 {
   margin: 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .skill-group .tag-list {
@@ -617,5 +560,15 @@ main > section[id] {
 
   .contact {
     min-height: 50vh;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-links {
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
   }
 }

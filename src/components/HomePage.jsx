@@ -6,7 +6,7 @@ function HomePage() {
             <div className="container hero-inner">
                 <div className="hero-copy">
                     <p className="hero-kicker">
-                        hi, I’m <strong>Tristan Munnik</strong>
+                        Hi, I’m <strong>Tristan Munnik</strong>
                         <span className="hero-divider" aria-hidden="true">
                             /
                         </span>
@@ -19,10 +19,10 @@ function HomePage() {
                     </p>
                     <div className="button-row">
                         <a className="button button-primary" href="#contact">
-                            contact me
+                            Contact me
                         </a>
                         <a className="button button-outline" href="#work">
-                            view work
+                            View work
                         </a>
                     </div>
                 </div>

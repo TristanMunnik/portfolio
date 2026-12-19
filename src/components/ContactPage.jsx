@@ -6,11 +6,9 @@ function ContactPage() {
             <div className="container">
                 <div className="section-heading">
                     <h2 id="contact-title" className="section-title">
-                        contact
+                        Contact
                     </h2>
-                    <p className="section-sub">
-                        I’m looking for my first junior developer role. Email is the quickest way to reach me.
-                    </p>
+                    <p className="section-sub">Email is the quickest way to reach me.</p>
                 </div>
 
                 <a className="button button-primary button-large" href="mailto:tristanmunnik3@gmail.com">
