@@ -74,7 +74,6 @@ Shipped in PR #1, merged 2026-12-19.
 - Confirm whether the Deep South reviews carousel uses real customer reviews (that repo).
 - Replace stock photos with my own when I have them; then drop the footer credits.
 - CV download link.
-- Add `public/robots.txt`: the SPA redirect currently returns `index.html` for `/robots.txt`, which costs SEO points.
-- Logo link's accessible name ("Tristan Munnik, back to the top") doesn't include its visible text "tm" (label-in-name).
-- Performance: hero photo is the LCP element and Google Fonts are render-blocking; consider preloading the hero image and self-hosting Inter.
-- GitHub Pages also publishes this repo from `main` as raw source (blank page at tristanmunnik.github.io/portfolio); disable it or point it at a build.
+- Done in PR #4: added `public/robots.txt`; logo link's accessible name now includes "tm"; Inter self-hosted and preloaded; hero photo preloaded. Local Lighthouse before vs after: SEO 92 → 100, performance 93/98 → 98/99, first contentful paint 1.6–1.9 s → 1.2 s.
+- Done 2026-12-19: GitHub Pages disabled for this repo (it served raw source as a blank page); Netlify is the only public site.
+- Serve smaller project screenshots (Lighthouse estimates ~150 KiB savings); needs an image-resizing step, so left for later.
