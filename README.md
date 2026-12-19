@@ -37,8 +37,12 @@ Vite prints the local development URL in the terminal.
 ## Project Structure
 
 ```text
+public/
+	fonts/        Self-hosted Inter font (latin subset)
+	images/       Hero photo (preloaded in index.html)
+	robots.txt
 src/
-	assets/       Hero photo, project screenshots, and off-the-clock photos
+	assets/       Project screenshots and off-the-clock photos
 	components/   One component per section, plus the header, footer, and external link
 	data/         Shared navigation links
 	App.jsx       Page layout
@@ -53,6 +57,10 @@ src/
 - [Gymnastics Academy](https://github.com/TristanMunnik/gymnastics-system) - Membership management app with an administrator dashboard and gymnast portal. React, PHP, and MySQL.
 - [Hospital Appointment System](https://github.com/TristanMunnik/hospital-appointment-system) - Role-based appointment and medical record system for patients, doctors, and admins. PHP and MySQL.
 - [Deep South Pizzeria](https://github.com/TristanMunnik/deep-south-pizzeria) - Responsive website for a wood-fired pizza shop in Simon's Town. React and Tailwind CSS.
+
+## Font
+
+[Inter](https://rsms.me/inter/) by Rasmus Andersson, self-hosted under the [SIL Open Font License 1.1](https://openfontlicense.org/).
 
 ## Image Credits
 
