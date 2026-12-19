@@ -14,7 +14,7 @@ Hiring managers and recruiters who spend a minute or two on the site. They shoul
 - [x] Hero glow, header blur and entrance animation are removed; shadows are reduced or gone.
 - [x] The browser scrollbar is visible, and there is no horizontal scroll at 320px, 800px or 1280px widths.
 - [x] Headings, nav links and buttons use sentence case.
-- [ ] Lint and build pass; keyboard navigation and skip link still work; Lighthouse accessibility score is no lower than before. (Lint and build confirmed; keyboard and Lighthouse were manual checks.)
+- [x] Lint and build pass; keyboard navigation and skip link still work; Lighthouse accessibility score is no lower than before.
 
 ## Scope
 **In:**
@@ -60,7 +60,7 @@ Shipped in PR #1, merged 2026-12-19.
 
 **Verification**
 - Lint and build pass. Automated headless Edge check: no horizontal scroll at 280, 300, 320, 375, 800 and 1280px. Visual check of every section at 1280px and 375px.
-- Keyboard tab-through and the Lighthouse comparison were left to a manual check in the PR test plan; not recorded here.
+- After merge, on the live site: keyboard tab-through reaches the skip link first, then every link in page order, each with a visible 2px focus outline. Lighthouse (desktop Edge, 2026-12-19): accessibility 100, best practices 100, SEO 92, performance 76.
 
 **What we learned**
 - The hidden scrollbar was masking a real bug: `body { min-width: 320px }` overflowed once a classic scrollbar took ~15px. Removing the min-width fixed the cause; hiding the scrollbar only hid it.
@@ -74,3 +74,7 @@ Shipped in PR #1, merged 2026-12-19.
 - Confirm whether the Deep South reviews carousel uses real customer reviews (that repo).
 - Replace stock photos with my own when I have them; then drop the footer credits.
 - CV download link.
+- Add `public/robots.txt`: the SPA redirect currently returns `index.html` for `/robots.txt`, which costs SEO points.
+- Logo link's accessible name ("Tristan Munnik, back to the top") doesn't include its visible text "tm" (label-in-name).
+- Performance: hero photo is the LCP element and Google Fonts are render-blocking; consider preloading the hero image and self-hosting Inter.
+- GitHub Pages also publishes this repo from `main` as raw source (blank page at tristanmunnik.github.io/portfolio); disable it or point it at a build.
