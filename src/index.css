@@ -37,7 +37,6 @@ html {
 
 html {
   scrollbar-color: rgba(242, 242, 239, 0.25) var(--bg);
-  scrollbar-gutter: stable;
 }
 
 body {

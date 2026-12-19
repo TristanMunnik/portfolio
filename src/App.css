@@ -137,6 +137,8 @@
 .button-large {
   padding: 1rem 2rem;
   font-size: 1.05rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .button-row,
@@ -367,6 +369,7 @@ main > section[id] {
 }
 
 .more-row p {
+  flex: 1 1 20rem;
   margin: 0;
   color: var(--muted);
 }
@@ -557,5 +560,15 @@ main > section[id] {
 
   .contact {
     min-height: 50vh;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-links {
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
   }
 }
