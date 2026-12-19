@@ -6,7 +6,6 @@ import hospitalDashboard from '../assets/projects/hospital-dashboard.webp'
 import deepSouthHome from '../assets/projects/deep-south-home.webp'
 
 const capeBites = {
-    label: 'Latest project',
     title: 'Cape Bites',
     description:
         'A full-stack guide to Asian restaurants in Cape Town. Browse them as a list or on an interactive map, search and filter by cuisine, then sign up to rate and review the places you have tried.',
@@ -73,7 +72,6 @@ const projectCards = [
 ]
 
 const deepSouth = {
-    label: 'Real business',
     title: 'Deep South Pizzeria',
     description:
         'A responsive website for the wood-fired pizza shop in Simon’s Town where I work. Built from the shop’s real menu, photos and signage.',
@@ -99,7 +97,6 @@ function Shot({ image, className = '' }) {
 function ProjectBody({ project }) {
     return (
         <div className="project-body">
-            {project.label && <p className="project-label">{project.label}</p>}
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <ul className="tag-list" aria-label="Tech stack">
@@ -114,7 +111,7 @@ function ProjectBody({ project }) {
             </ul>
             <div className="link-row">
                 <ExternalLink href={project.github} className="button button-primary button-small">
-                    view on GitHub
+                    View on GitHub
                 </ExternalLink>
             </div>
         </div>
@@ -127,9 +124,8 @@ function WorkPage() {
             <div className="container">
                 <div className="section-heading">
                     <h2 id="work-title" className="section-title">
-                        work
+                        Work
                     </h2>
-                    <p className="section-sub">A few things I’ve built, and where to find the rest.</p>
                 </div>
 
                 <div className="projects">
@@ -158,19 +154,16 @@ function WorkPage() {
                     </article>
 
                     <div className="more-row">
-                        <div>
-                            <h3>More</h3>
-                            <p>The rest of my code is on GitHub, and my work history is on LinkedIn.</p>
-                        </div>
+                        <p>The rest of my code is on GitHub, and my work history is on LinkedIn.</p>
                         <div className="link-row">
                             <ExternalLink href="https://github.com/TristanMunnik" className="button button-primary button-small">
-                                more on GitHub
+                                More on GitHub
                             </ExternalLink>
                             <ExternalLink
                                 href="https://www.linkedin.com/in/tristanmunnik/"
                                 className="button button-outline button-small"
                             >
-                                view LinkedIn
+                                View LinkedIn
                             </ExternalLink>
                         </div>
                     </div>

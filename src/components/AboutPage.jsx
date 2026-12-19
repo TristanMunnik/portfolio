@@ -12,16 +12,11 @@ function AboutPage() {
             <div className="container">
                 <div className="section-heading">
                     <h2 id="about-title" className="section-title">
-                        about
+                        About
                     </h2>
-                    <p className="section-sub">Building things with intention.</p>
                 </div>
 
                 <div className="about-copy">
-                    <p>
-                        I’m a developer based in Cape Town, focused on learning, shipping, and improving how
-                        people experience the web through thoughtful design and code.
-                    </p>
                     <p>
                         I learn best by building real things. I work as Front of House Manager at Deep South
                         Pizzeria in Simon’s Town, so I spend my days listening to customers and solving
@@ -33,10 +28,6 @@ function AboutPage() {
                         appointment system, a membership platform with secure sign-in, and a website for the
                         pizzeria. I’ve completed a Systems Development diploma at Boston City Campus, and I
                         keep learning on my own.
-                    </p>
-                    <p>
-                        I’m now looking for my first role as a junior developer, where I can contribute, learn
-                        from experienced engineers, and keep growing.
                     </p>
                 </div>
 
