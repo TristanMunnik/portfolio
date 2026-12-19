@@ -36,16 +36,12 @@ html {
 }
 
 html {
-  scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-  display: none;
+  scrollbar-color: rgba(242, 242, 239, 0.25) var(--bg);
+  scrollbar-gutter: stable;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--bg);
 }
 
