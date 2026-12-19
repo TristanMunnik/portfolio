@@ -28,8 +28,9 @@ function Header() {
     return (
         <header className="site-header">
             <div className="container header-inner">
-                <a className="logo" href="#top" aria-label="Tristan Munnik, back to the top">
+                <a className="logo" href="#top">
                     tm
+                    <span className="visually-hidden"> Tristan Munnik, back to the top</span>
                 </a>
                 <nav aria-label="Main">
                     <ul className="nav-links">

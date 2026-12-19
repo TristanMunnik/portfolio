@@ -1,5 +1,3 @@
-import heroPhoto from '../assets/hero-milnerton.webp'
-
 function HomePage() {
     return (
         <section id="top" className="hero">
@@ -29,10 +27,11 @@ function HomePage() {
 
                 <figure className="hero-photo">
                     <img
-                        src={heroPhoto}
+                        src="/images/hero-milnerton.webp"
                         alt="Sunrise over Table Mountain, seen from Milnerton Beach in Cape Town"
                         width="640"
                         height="799"
+                        fetchPriority="high"
                     />
                 </figure>
             </div>
