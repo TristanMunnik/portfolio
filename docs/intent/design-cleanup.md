@@ -1,6 +1,6 @@
 # Design cleanup
 
-Status: approved
+Status: shipped
 Branch: feature/design-cleanup
 
 ## Problem
@@ -10,11 +10,11 @@ The portfolio works, but it reads like a generic template. Most sections have a 
 Hiring managers and recruiters who spend a minute or two on the site. They should come away with a clear sense of who I am and what I've built, not "another AI-made portfolio".
 
 ## Success criteria
-- [ ] No section subtitle restates its heading; each fact about me appears at most twice (hero and contact).
-- [ ] Hero glow, header blur and entrance animation are removed; shadows are reduced or gone.
-- [ ] The browser scrollbar is visible, and there is no horizontal scroll at 320px, 800px or 1280px widths.
-- [ ] Headings, nav links and buttons use sentence case.
-- [ ] Lint and build pass; keyboard navigation and skip link still work; Lighthouse accessibility score is no lower than before.
+- [x] No section subtitle restates its heading; each fact about me appears at most twice (hero and contact).
+- [x] Hero glow, header blur and entrance animation are removed; shadows are reduced or gone.
+- [x] The browser scrollbar is visible, and there is no horizontal scroll at 320px, 800px or 1280px widths.
+- [x] Headings, nav links and buttons use sentence case.
+- [ ] Lint and build pass; keyboard navigation and skip link still work; Lighthouse accessibility score is no lower than before. (Lint and build confirmed; keyboard and Lighthouse were manual checks.)
 
 ## Scope
 **In:**
@@ -49,4 +49,28 @@ Hiring managers and recruiters who spend a minute or two on the site. They shoul
 - Tests: no test runner in this project, and adding one is out of scope. Verify with `npm run lint`, `npm run build`, a manual check in the dev server at 320px, 800px and 1280px (no horizontal scroll, scrollbar visible and dark), a keyboard-only tab-through, and a Lighthouse accessibility run before and after.
 
 ## Outcome
-_Filled in after shipping: what shipped, what we learned, follow-ups._
+Shipped in PR #1, merged 2026-12-19.
+
+**What shipped**
+- Removed subtitles that restated their heading, the "Latest project" / "Real business" / "More" labels, and About's generic opening and repeated job-hunting line.
+- Removed the hero glow, header blur, drop shadows, hero entrance animation and button hover lift. Section headings are larger and left-aligned; About skill labels are no longer spaced capitals.
+- Sentence case for headings, nav links and buttons.
+- Scrollbar visible again, styled dark with `scrollbar-color` (`color-scheme: dark` already set).
+- Added a project `CLAUDE.md` recording the UI copy and style conventions.
+
+**Verification**
+- Lint and build pass. Automated headless Edge check: no horizontal scroll at 280, 300, 320, 375, 800 and 1280px. Visual check of every section at 1280px and 375px.
+- Keyboard tab-through and the Lighthouse comparison were left to a manual check in the PR test plan; not recorded here.
+
+**What we learned**
+- The hidden scrollbar was masking a real bug: `body { min-width: 320px }` overflowed once a classic scrollbar took ~15px. Removing the min-width fixed the cause; hiding the scrollbar only hid it.
+- The re-check after code review found a second pre-existing overflow: the large email button was wider than the screen below ~300px. Checking narrower widths than the success criteria named was worth it.
+- Headless Edge on Windows can't make a window narrower than ~500px and doesn't paint scrolls inside an iframe; measuring in a sized iframe and offsetting it worked for screenshots.
+- Kept Contact centred on purpose as the end-of-page call to action.
+
+**Follow-ups**
+- Live demo links for projects (start with Deep South on Netlify). Next intent.
+- GitHub Actions workflow running lint and build on every PR.
+- Confirm whether the Deep South reviews carousel uses real customer reviews (that repo).
+- Replace stock photos with my own when I have them; then drop the footer credits.
+- CV download link.
